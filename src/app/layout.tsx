@@ -34,6 +34,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Skylabs" }],
   creator: "Skylabs",
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
   openGraph: {
     type: "website",
     locale: "es_AR",
@@ -62,6 +67,11 @@ const RootLayout = ({
 }>) => {
   return (
     <html lang="es-AR">
+      <head>
+        <link rel="icon" href="/favicon.png" type="image/png" />
+        <link rel="shortcut icon" href="/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/favicon.png" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
