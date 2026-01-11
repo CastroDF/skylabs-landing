@@ -1,47 +1,47 @@
 export const faqItems = [
   {
-    question: "¿En qué etapa está el proyecto?",
+    question: "¿En qué consiste el servicio?",
     answer:
-      "Estamos en fase de diseño y validación. Tenemos el modelo de operación diseñado (arquitectura de misión, cálculo de cobertura, equipamiento) y buscamos laboratorios para ejecutar pilotos en Argentina.",
+      "Diseñamos y certificamos un corredor aéreo exclusivo entre sus instalaciones, con piloto y aeronave dedicados. El enlace opera con prioridad MEDEVAC para traslados de material médico crítico.",
   },
   {
-    question: "¿Qué equipamiento usan?",
+    question: "¿Qué significa la categoría MEDEVAC?",
     answer:
-      "Trabajamos con drones DJI Matrice 400 series para el transporte. Para monitoreo de temperatura usamos sensores Elitech con registro continuo durante todo el trayecto. La caja de transporte es aislada térmica con capacidad para ~4.5 kg de carga.",
+      "MEDEVAC (Medical Evacuation) es una categoría de operación aérea que otorga prioridad de paso en espacio aéreo. Es el mismo estatus regulatorio que las ambulancias aéreas tripuladas.",
   },
   {
-    question: "¿Cuál es el radio de cobertura?",
+    question: "¿Qué tipo de cargas pueden transportarse?",
     answer:
-      "Con nuestro modelo de autonomía conservador (30% de reserva de batería), el radio operativo seguro es de aproximadamente 14 km para misiones ida y vuelta. Esto cubre la mayoría de traslados inter-sede en ciudades.",
+      "Muestras biológicas, medicamentos de alto costo, reactivos, hemoderivados e insumos médicos críticos. Capacidad de aproximadamente 4.5 kg con monitoreo de temperatura durante todo el trayecto.",
   },
   {
-    question: "¿Cómo calculan los tiempos de vuelo?",
+    question: "¿Cómo funciona el control de temperatura?",
     answer:
-      "Velocidad de crucero de 15 m/s (~54 km/h). Para una distancia de 5 km, el tiempo de vuelo por pierna es ~5.5 minutos. A esto se suman tiempos operativos en tierra (carga, descarga, checklists). Los tiempos exactos se validarán en pruebas de campo.",
+      "Utilizamos sensores certificados con registro continuo durante el traslado. El sistema documenta temperatura, tiempo y coordenadas para cumplimiento de protocolos de conservación.",
   },
   {
-    question: "¿Qué trazabilidad ofrecen?",
+    question: "¿Qué es un corredor aéreo certificado?",
     answer:
-      "Cadena de custodia completa: registro de quién retiró, cuándo, coordenadas de cada punto, temperatura durante el trayecto (sensor Elitech), confirmación de entrega. Todo exportable para auditorías.",
+      "Es una ruta aérea específica habilitada por la autoridad aeronáutica (ANAC) para operaciones entre dos puntos determinados. Incluye procedimientos definidos de despegue, navegación y aterrizaje.",
   },
   {
-    question: "¿Qué permisos se necesitan para operar?",
+    question: "¿Cuál es el alcance operativo?",
     answer:
-      "Cada operación requiere autorizaciones específicas según normativa aeronáutica argentina (ANAC). Nosotros nos encargamos de la gestión de permisos y diseñamos la operación para cumplir con los requisitos aplicables.",
+      "El radio efectivo de operación es de aproximadamente 14 km para vuelos de ida y vuelta. Esto cubre la mayoría de traslados inter-sede en zonas urbanas y periurbanas.",
   },
   {
-    question: "¿Pueden operar en cualquier ciudad?",
+    question: "¿Qué trazabilidad ofrece el servicio?",
     answer:
-      "No. Cada ubicación requiere análisis de viabilidad técnica y regulatoria. Priorizamos ciudades con casos de uso claros y condiciones favorables. Actualmente enfocados en Argentina.",
+      "Registro completo de cada operación: cadena de custodia, coordenadas de vuelo, condiciones de temperatura, tiempos de traslado. Reportes exportables para auditorías y cumplimiento regulatorio.",
   },
   {
-    question: "¿Cuánto cuesta?",
+    question: "¿Operan en cualquier ubicación?",
     answer:
-      "El costo depende de la operación específica: distancia, frecuencia, requisitos de trazabilidad y volumen. Contactanos para evaluar tu caso y recibir una propuesta personalizada.",
+      "Cada ubicación requiere análisis de viabilidad técnica, regulatoria y de espacio aéreo. Evaluamos cada proyecto individualmente. Actualmente operamos en la región de Rosario.",
   },
   {
-    question: "¿Cómo empezamos?",
+    question: "¿Cómo se inicia el proceso?",
     answer:
-      "Completá el formulario de contacto o escribinos directamente. Agendamos una llamada para entender tu operación actual, evaluar viabilidad técnica y definir próximos pasos. Sin compromiso.",
+      "Se solicita una evaluación de viabilidad. Analizamos su red de instalaciones, flujos de traslados y requerimientos. Si existe viabilidad técnica y regulatoria, presentamos una propuesta de implementación.",
   },
 ];

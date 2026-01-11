@@ -8,9 +8,7 @@ export const HeroClinical = () => {
       {/* Watermark headline - massive ghost text */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden px-4">
         <h1 className="display-massive text-center text-ghost select-none">
-          Logística
-          <br />
-          Aérea
+          MEDEVAC
         </h1>
       </div>
 
@@ -19,20 +17,20 @@ export const HeroClinical = () => {
         <div className="animate-fade-in">
           {/* Section label */}
           <p className="overline mb-6 text-[var(--foreground-muted)]">
-            Skylabs
+            Enlace Aéreo Médico
           </p>
 
           {/* Readable headline overlaying the watermark */}
           <h2 className="display-lg text-[var(--foreground)]">
-            Conectamos tu red
+            Su corredor aéreo
             <br />
-            <span className="text-[var(--accent-teal)]">de salud por aire</span>
+            <span className="text-[var(--accent-teal)]">con prioridad MEDEVAC</span>
           </h2>
 
           {/* Description */}
           <p className="body-lg mx-auto mt-8 max-w-2xl text-[var(--foreground-secondary)]">
-            Transporte aéreo de muestras biológicas, medicamentos de alto costo y 
-            material crítico. Trazabilidad completa y cadena de custodia documentada.
+            Rutas aéreas certificadas entre sus instalaciones para traslado de 
+            muestras biológicas, medicamentos de alto costo, reactivos e insumos críticos.
           </p>
 
           {/* CTA */}
@@ -41,7 +39,7 @@ export const HeroClinical = () => {
               href="/contacto"
               className="inline-flex items-center gap-2 border-b-2 border-[var(--foreground)] pb-1 text-base font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)]"
             >
-              Solicitar demo
+              Solicitar evaluación
               <svg
                 className="h-4 w-4"
                 fill="none"

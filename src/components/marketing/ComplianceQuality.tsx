@@ -2,40 +2,36 @@
 
 import Link from "next/link";
 import {
+  Shield,
   FileCheck,
-  ClipboardList,
-  AlertCircle,
-  Lock,
+  Radio,
+  Plane,
 } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const features = [
   {
+    icon: Plane,
+    title: "Categoría MEDEVAC",
+    description: "Prioridad de paso en espacio aéreo para operaciones médicas.",
+  },
+  {
+    icon: Shield,
+    title: "Corredor certificado ANAC",
+    description: "Ruta aérea habilitada por la autoridad aeronáutica argentina.",
+  },
+  {
+    icon: Radio,
+    title: "Comunicación aeronáutica",
+    description: "Enlace directo con control de tráfico durante operaciones.",
+  },
+  {
     icon: FileCheck,
-    title: "Cadena de custodia",
-    description: "Registro completo de eventos, responsables y timestamps.",
-  },
-  {
-    icon: ClipboardList,
-    title: "Procedimientos",
-    description: "SOPs documentados y checklists verificables.",
-  },
-  {
-    icon: AlertCircle,
-    title: "Gestión de incidentes",
-    description: "Registro sistemático y acciones correctivas documentadas.",
-  },
-  {
-    icon: Lock,
-    title: "Privacidad",
-    description: "Minimización de datos y controles de acceso estrictos.",
+    title: "Trazabilidad documental",
+    description: "Registros completos para cumplimiento y auditorías.",
   },
 ];
 
 export const ComplianceQuality = () => {
-  const [headerRef, headerVisible] = useScrollAnimation<HTMLDivElement>();
-  const [featuresRef, featuresVisible] = useScrollAnimation<HTMLDivElement>();
-
   return (
     <section className="relative bg-[var(--background-dark)] text-[var(--background)]">
       {/* Main content */}
@@ -43,28 +39,26 @@ export const ComplianceQuality = () => {
         <div className="mx-auto max-w-7xl">
           <div className="grid items-start gap-16 lg:grid-cols-2">
             {/* Left content */}
-            <div
-              ref={headerRef}
-              className={`scroll-animate ${headerVisible ? "scroll-animate-visible" : ""}`}
-            >
+            <div>
               <p className="overline mb-6 text-[var(--accent-teal)]">
-                Cumplimiento
+                Marco Regulatorio
               </p>
               <h2 className="display-md text-[var(--background)]">
-                Trazabilidad para auditorías
+                Operación certificada
                 <br />
-                <span className="text-[var(--muted-foreground)]">y estándares de calidad</span>
+                <span className="text-[var(--muted-foreground)]">bajo normativa aeronáutica.</span>
               </h2>
               <p className="body-lg mt-8 max-w-lg text-[var(--muted-foreground)]">
-                Diseñamos operaciones documentadas y evidenciables. Alineables a 
-                estándares utilizados en instituciones acreditadas.
+                Cada corredor se habilita mediante proceso formal ante ANAC. 
+                La categoría MEDEVAC otorga prioridad operativa equivalente 
+                a ambulancias aéreas tripuladas.
               </p>
 
-              {/* Compliance badge */}
-              <div className="mt-10 inline-flex items-center gap-3 border border-[var(--background)]/20 px-5 py-3">
+              {/* Status badge */}
+              <div className="mt-10 inline-flex items-center gap-3 border border-[var(--accent-teal)] px-5 py-3">
                 <div className="h-2 w-2 rounded-full bg-[var(--accent-teal)]" />
-                <span className="text-sm text-[var(--background)]">
-                  Compatible con estándares tipo Joint Commission
+                <span className="text-sm font-medium text-[var(--accent-teal)]">
+                  Proceso de certificación activo
                 </span>
               </div>
 
@@ -73,18 +67,13 @@ export const ComplianceQuality = () => {
                   href="/seguridad-y-cumplimiento"
                   className="inline-flex items-center gap-2 border-b border-[var(--background)] pb-1 text-sm font-medium text-[var(--background)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)]"
                 >
-                  Ver más sobre cumplimiento →
+                  Documentación de cumplimiento →
                 </Link>
               </div>
             </div>
 
             {/* Right - Features grid */}
-            <div
-              ref={featuresRef}
-              className={`grid gap-6 sm:grid-cols-2 scroll-animate delay-200 ${
-                featuresVisible ? "scroll-animate-visible" : ""
-              }`}
-            >
+            <div className="grid gap-6 sm:grid-cols-2">
               {features.map((feature) => (
                 <div
                   key={feature.title}
@@ -102,14 +91,6 @@ export const ComplianceQuality = () => {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Disclaimer */}
-      <div className="border-t border-[var(--background)]/10 px-6 py-8">
-        <p className="mx-auto max-w-4xl text-center text-sm text-[var(--muted-foreground)]">
-          No brindamos asesoramiento legal. Trabajamos con tu equipo para 
-          adaptar procesos a políticas internas y requisitos aplicables.
-        </p>
       </div>
     </section>
   );

@@ -2,36 +2,36 @@
 
 import Image from "next/image";
 
-const casos = [
+const beneficios = [
   {
-    id: "muestras",
+    id: "prioridad",
     number: "01",
-    title: "Muestras biológicas",
-    headline: "Del laboratorio a diagnóstico,",
-    highlight: "sin demoras.",
+    title: "Categoría MEDEVAC",
+    headline: "Prioridad de paso",
+    highlight: "en espacio aéreo.",
     description:
-      "Transporte de muestras para diagnóstico, anatomía patológica y análisis clínicos entre sedes. Cadena de custodia documentada.",
-    image: "/images/close-up-manos.png",
+      "Operación bajo categoría de evacuación médica. El mismo estatus regulatorio que ambulancias aéreas tripuladas ante la autoridad aeronáutica.",
+    image: "/images/hero-drone.png",
   },
   {
-    id: "reactivos",
+    id: "temperatura",
     number: "02",
-    title: "Reactivos e insumos",
-    headline: "Continuidad operativa",
-    highlight: "garantizada.",
+    title: "Cadena de frío",
+    headline: "Control de temperatura",
+    highlight: "durante el traslado.",
     description:
-      "Reposiciones urgentes para mantener tu laboratorio funcionando. Entregas programadas y gestión de stock crítico.",
+      "Monitoreo continuo de temperatura con sensores certificados. Registro completo del trayecto para cumplimiento de protocolos de conservación.",
     image: "/images/pod.png",
   },
   {
-    id: "rutas",
+    id: "trazabilidad",
     number: "03",
-    title: "Rutas programadas",
-    headline: "Operación predecible",
-    highlight: "y sistemática.",
+    title: "Trazabilidad completa",
+    headline: "Documentación",
+    highlight: "para auditorías.",
     description:
-      "Ventanas horarias definidas para envíos sistemáticos. Reportes automáticos de cada operación.",
-    image: "/images/hero-drone.png",
+      "Registro de cada operación: cadena de custodia, coordenadas de vuelo, condiciones de traslado. Reportes exportables para cumplimiento regulatorio.",
+    image: "/images/close-up-manos.png",
   },
 ];
 
@@ -42,45 +42,49 @@ export const PrimaryUseCase = () => {
       <div className="section-viewport flex flex-col justify-center px-6 py-24">
         <div className="mx-auto max-w-5xl">
           <p className="overline mb-6 text-[var(--accent-teal)]">
-            La Solución
+            Capacidades
           </p>
           <h2 className="display-lg text-[var(--foreground)]">
-            Transporte especializado
+            Infraestructura aérea
             <br />
             <span className="text-[var(--foreground-muted)]">
-              para tu red de salud
+              de grado clínico
             </span>
           </h2>
+          <p className="body-lg mt-8 max-w-2xl text-[var(--foreground-secondary)]">
+            Prioridad regulatoria, control de temperatura y trazabilidad completa.
+            Los tres pilares que su operación de logística crítica requiere.
+          </p>
         </div>
       </div>
 
-      {/* Use cases - Each takes full viewport */}
-      {casos.map((caso) => (
-        <UseCaseSection key={caso.id} caso={caso} />
+      {/* Benefits - Each takes full viewport */}
+      {beneficios.map((beneficio) => (
+        <BenefitSection key={beneficio.id} beneficio={beneficio} />
       ))}
     </section>
   );
 };
 
-const UseCaseSection = ({ caso }: { caso: typeof casos[0] }) => {
+const BenefitSection = ({ beneficio }: { beneficio: typeof beneficios[0] }) => {
   return (
     <div className="section-viewport relative flex items-center overflow-hidden px-6 py-24">
       {/* Background number */}
       <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 select-none">
-        <span className="display-massive text-ghost">{caso.number}</span>
+        <span className="display-massive text-ghost">{beneficio.number}</span>
       </div>
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Content */}
         <div className="relative z-10">
-          <p className="overline mb-4 text-[var(--accent-teal)]">{caso.title}</p>
+          <p className="overline mb-4 text-[var(--accent-teal)]">{beneficio.title}</p>
           <h3 className="display-md text-[var(--foreground)]">
-            {caso.headline}
+            {beneficio.headline}
             <br />
-            <span className="text-[var(--accent-teal)]">{caso.highlight}</span>
+            <span className="text-[var(--accent-teal)]">{beneficio.highlight}</span>
           </h3>
           <p className="body-lg mt-6 max-w-lg text-[var(--foreground-secondary)]">
-            {caso.description}
+            {beneficio.description}
           </p>
         </div>
 
@@ -88,8 +92,8 @@ const UseCaseSection = ({ caso }: { caso: typeof casos[0] }) => {
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-sm shadow-dimensional">
             <Image
-              src={caso.image}
-              alt={caso.title}
+              src={beneficio.image}
+              alt={beneficio.title}
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"

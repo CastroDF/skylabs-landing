@@ -2,34 +2,27 @@
 
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 export const FinalCTAClinical = () => {
-  const [contentRef, contentVisible] = useScrollAnimation<HTMLDivElement>();
-
   return (
     <section className="section-viewport relative flex items-center bg-[var(--background-warm)]">
       {/* Background text */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
         <span className="display-massive text-ghost select-none">
-          Hablemos
+          Contacto
         </span>
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-24 text-center">
-        <div
-          ref={contentRef}
-          className={`scroll-animate ${contentVisible ? "scroll-animate-visible" : ""}`}
-        >
-          <p className="overline mb-6 text-[var(--accent-teal)]">Contacto</p>
+        <div>
+          <p className="overline mb-6 text-[var(--accent-teal)]">Siguiente Paso</p>
           <h2 className="display-md text-[var(--foreground)]">
-            ¿Querés saber más
-            <br />
-            <span className="text-[var(--foreground-muted)]">sobre la solución?</span>
+            Evaluación de viabilidad
           </h2>
           <p className="body-lg mx-auto mt-8 max-w-2xl text-[var(--foreground-secondary)]">
-            Si tenés una red de laboratorios o clínicas y te interesa explorar 
-            esta tecnología, hablemos. Sin compromiso, sin venta agresiva.
+            Analizamos su red de instalaciones, flujos de traslados críticos y 
+            requerimientos operativos para determinar la viabilidad técnica 
+            y regulatoria de un enlace aéreo dedicado.
           </p>
 
           {/* CTAs */}
@@ -38,7 +31,7 @@ export const FinalCTAClinical = () => {
               href="/contacto"
               className="inline-flex items-center gap-2 bg-[var(--foreground)] px-8 py-4 text-base font-medium text-[var(--background)] transition-colors hover:bg-[var(--foreground)]/90"
             >
-              Solicitar demo
+              Solicitar evaluación
               <svg
                 className="h-4 w-4"
                 fill="none"
@@ -57,7 +50,7 @@ export const FinalCTAClinical = () => {
               href="/contacto"
               className="inline-flex items-center gap-2 border border-[var(--border-strong)] px-8 py-4 text-base font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
             >
-              Hablar con un especialista
+              Agendar reunión
             </Link>
           </div>
 
@@ -83,7 +76,7 @@ export const FinalCTAClinical = () => {
           <div className="mt-8 flex items-center justify-center gap-3">
             <div className="h-2 w-2 rounded-full bg-[var(--success)]" />
             <span className="text-sm text-[var(--foreground-muted)]">
-              Disponibles para consultas
+              Evaluando proyectos en región Rosario
             </span>
           </div>
         </div>

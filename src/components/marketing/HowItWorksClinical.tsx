@@ -3,38 +3,38 @@
 const pasos = [
   {
     step: "01",
-    title: "Relevamiento",
-    subtitle: "Clínico-operativo",
+    title: "Evaluación",
+    subtitle: "Análisis de viabilidad",
     description:
-      "Identificamos tipos de muestras, ventanas de tiempo críticas y flujos de trabajo entre tus sedes.",
+      "Relevamiento de sus sedes, flujos de traslados críticos y ventanas operativas. Análisis de espacio aéreo y factibilidad regulatoria.",
   },
   {
     step: "02",
     title: "Diseño",
-    subtitle: "Cadena de custodia",
+    subtitle: "Ingeniería de ruta",
     description:
-      "Definimos roles, puntos de handoff mínimos y evidencias requeridas para cada etapa.",
+      "Diseño técnico del corredor aéreo: puntos de despegue y aterrizaje, altitudes, procedimientos de contingencia y protocolos operativos.",
   },
   {
     step: "03",
-    title: "Operación",
-    subtitle: "Monitoreo continuo",
+    title: "Certificación",
+    subtitle: "Habilitación ANAC",
     description:
-      "Tracking en tiempo real, geocercas definidas y alertas automáticas ante cualquier desviación.",
+      "Gestión del proceso de certificación ante la autoridad aeronáutica. Obtención de permisos y habilitación del corredor con estatus MEDEVAC.",
   },
   {
     step: "04",
-    title: "Evidencias",
-    subtitle: "Auditoría",
+    title: "Implementación",
+    subtitle: "Despliegue de recursos",
     description:
-      "Reportes detallados por envío con KPIs, registro de incidentes y trazabilidad completa.",
+      "Asignación de piloto certificado y aeronave configurada. Instalación de infraestructura de soporte en sus instalaciones.",
   },
   {
     step: "05",
-    title: "Escala",
-    subtitle: "Mejora continua",
+    title: "Operación",
+    subtitle: "Servicio activo",
     description:
-      "Expansión gradual de rutas, optimización de procesos y replicación a nuevas sedes.",
+      "Inicio de operaciones regulares. Monitoreo continuo, reportes de actividad y soporte técnico dedicado.",
   },
 ];
 
@@ -45,15 +45,19 @@ export const HowItWorksClinical = () => {
       <div className="section-viewport flex flex-col justify-center px-6 py-24">
         <div className="mx-auto max-w-5xl">
           <p className="overline mb-6 text-[var(--accent-teal)]">
-            El Proceso
+            Proceso de Implementación
           </p>
           <h2 className="display-lg text-[var(--foreground)]">
-            Un proceso estructurado,
+            De evaluación inicial
             <br />
             <span className="text-[var(--foreground-muted)]">
-              documentado y repetible.
+              a corredor operativo.
             </span>
           </h2>
+          <p className="body-lg mt-8 max-w-2xl text-[var(--foreground-secondary)]">
+            Desarrollo integral de su infraestructura aérea: desde el análisis 
+            de viabilidad hasta la operación certificada.
+          </p>
         </div>
       </div>
 
