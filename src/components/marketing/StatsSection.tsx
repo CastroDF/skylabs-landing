@@ -1,120 +1,80 @@
-import { TrendingDown, Clock, FileCheck, Repeat } from "lucide-react";
-
-const stats = [
-  {
-    icon: TrendingDown,
-    value: "–60%",
-    label: "Interferencias",
-    description: "Reducción de handoffs y esperas",
-    color: "blue",
-  },
-  {
-    icon: Clock,
-    value: "45 min",
-    label: "Tiempo promedio",
-    description: "Entre retiro y entrega",
-    color: "cyan",
-  },
-  {
-    icon: FileCheck,
-    value: "100%",
-    label: "Documentado",
-    description: "Evidencias por envío",
-    color: "green",
-  },
-  {
-    icon: Repeat,
-    value: "99.2%",
-    label: "Consistencia",
-    description: "En rutas programadas",
-    color: "purple",
-  },
-];
-
-const colorMap = {
-  blue: {
-    bg: "bg-blue-50",
-    icon: "text-blue-600",
-    value: "text-blue-600",
-  },
-  cyan: {
-    bg: "bg-cyan-50",
-    icon: "text-cyan-600",
-    value: "text-cyan-600",
-  },
-  green: {
-    bg: "bg-green-50",
-    icon: "text-green-600",
-    value: "text-green-600",
-  },
-  purple: {
-    bg: "bg-purple-50",
-    icon: "text-purple-600",
-    value: "text-purple-600",
-  },
-};
+"use client";
 
 export const StatsSection = () => {
   return (
-    <section className="relative bg-white py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-16 max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            Resultados medibles
+    <section id="problema" className="relative bg-[var(--background-dark)] text-[var(--background)]">
+      {/* Opening statement */}
+      <div className="min-h-screen flex flex-col justify-center px-6 py-24">
+        <div className="mx-auto max-w-5xl animate-fade-in">
+          <p className="overline mb-6 text-[var(--muted-foreground)]">
+            El Problema
           </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Métricas que importan
+          <h2 className="display-lg text-[var(--background)]">
+            La logística clínica
+            <br />
+            <span className="text-[var(--accent-dramatic)]">
+              no puede esperar.
+            </span>
           </h2>
-          <p className="mt-4 text-lg text-slate-600">
-            Valores típicos de operaciones en redes de salud. Los resultados
-            varían según geografía y tipo de institución.
+          <p className="body-lg mt-8 max-w-2xl text-[var(--muted-foreground)]">
+            Las muestras biológicas y medicamentos críticos requieren 
+            tiempos de entrega que la logística tradicional no puede garantizar.
+          </p>
+        </div>
+      </div>
+
+      {/* Key stat */}
+      <div className="min-h-[80vh] relative flex flex-col justify-center px-6 py-24">
+        <div className="mx-auto max-w-5xl">
+          <p className="overline mb-4 text-[var(--muted-foreground)]">
+            El Problema
+          </p>
+          <p className="headline-lg text-[var(--background)]">
+            El transporte terrestre de muestras puede demorar{" "}
+            <span className="text-[var(--accent-dramatic)]">
+              más de 1 hora y media
+            </span>
+            {" "}en zonas congestionadas.
           </p>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat) => {
-            const colors = colorMap[stat.color as keyof typeof colorMap];
-            return (
-              <div
-                key={stat.label}
-                className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 transition-all hover:border-slate-300 hover:shadow-lg"
-              >
-                {/* Background decoration */}
-                <div
-                  className={`absolute -right-8 -top-8 h-32 w-32 rounded-full ${colors.bg} opacity-50 transition-transform group-hover:scale-150`}
-                />
+        {/* Stat block */}
+        <div className="absolute bottom-0 right-0 w-1/2 max-w-md lg:max-w-lg">
+          <div className="bg-[var(--accent-dramatic)] px-8 py-10 lg:px-12 lg:py-16">
+            <span className="display-xl text-[var(--background-dark)]">1.5h</span>
+            <p className="mt-2 text-sm text-[var(--background-dark)]/70">
+              Tiempo de espera promedio
+            </p>
+          </div>
+        </div>
+      </div>
 
-                <div className="relative">
-                  <div
-                    className={`mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl ${colors.bg}`}
-                  >
-                    <stat.icon className={`h-7 w-7 ${colors.icon}`} />
-                  </div>
-
-                  <p className={`text-4xl font-bold ${colors.value}`}>
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 text-lg font-semibold text-slate-900">
-                    {stat.label}
-                  </p>
-                  <p className="mt-2 text-sm text-slate-500">
-                    {stat.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+      {/* Comparison */}
+      <div className="min-h-screen relative flex flex-col justify-center px-6 py-24">
+        <div className="relative z-10 mx-auto w-full max-w-5xl">
+          <p className="overline mb-4 text-[var(--muted-foreground)]">
+            La Diferencia
+          </p>
+          <h3 className="display-md text-[var(--background)]">
+            Con Skylabs:{" "}
+            <span className="text-[var(--accent-teal)]">15 minutos</span>
+            <br />
+            <span className="text-[var(--muted-foreground)]">de punto a punto.</span>
+          </h3>
         </div>
 
-        {/* Disclaimer */}
-        <p className="mt-8 text-center text-sm text-slate-500">
-          * Los valores presentados son promedios de operaciones típicas y
-          pueden variar según las condiciones específicas de cada institución.
-        </p>
+        {/* Visual comparison bars */}
+        <div className="absolute bottom-0 right-0 flex w-full max-w-xl flex-col items-end">
+          <div className="w-full bg-[var(--accent-dramatic)] px-8 py-8">
+            <span className="display-md text-[var(--background-dark)]">1.5h</span>
+            <p className="text-sm text-[var(--background-dark)]/70">Logística terrestre</p>
+          </div>
+          <div className="w-1/4 bg-[var(--accent-teal)] px-8 py-8">
+            <span className="display-md text-[var(--background-dark)]">15m</span>
+            <p className="text-sm text-[var(--background-dark)]/70">Skylabs</p>
+          </div>
+        </div>
       </div>
     </section>
   );
 };
-

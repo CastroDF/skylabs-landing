@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Bebas_Neue, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Bold condensed display font for massive headlines - dramatic and impactful
+const bebasNeue = Bebas_Neue({
+  variable: "--font-display",
   subsets: ["latin"],
+  display: "swap",
+  weight: "400",
 });
 
+// Clean sans-serif for body text - modern and readable
+const dmSans = DM_Sans({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+// Mono font for technical elements
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
@@ -73,7 +85,7 @@ const RootLayout = ({
         <link rel="apple-touch-icon" href="/favicon.png" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${bebasNeue.variable} ${dmSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         {children}
         <Toaster richColors position="top-center" />

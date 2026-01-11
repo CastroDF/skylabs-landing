@@ -1,19 +1,19 @@
+"use client";
+
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import {
   FileCheck,
   ClipboardList,
   AlertCircle,
   Lock,
-  ArrowRight,
-  CheckCircle2,
 } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const features = [
   {
     icon: FileCheck,
     title: "Cadena de custodia",
-    description: "Registro de eventos, responsables y timestamps.",
+    description: "Registro completo de eventos, responsables y timestamps.",
   },
   {
     icon: ClipboardList,
@@ -23,100 +23,91 @@ const features = [
   {
     icon: AlertCircle,
     title: "Gestión de incidentes",
-    description: "Registro, análisis y acciones correctivas.",
+    description: "Registro sistemático y acciones correctivas documentadas.",
   },
   {
     icon: Lock,
     title: "Privacidad",
-    description: "Minimización de datos y accesos controlados.",
+    description: "Minimización de datos y controles de acceso estrictos.",
   },
 ];
 
 export const ComplianceQuality = () => {
+  const [headerRef, headerVisible] = useScrollAnimation<HTMLDivElement>();
+  const [featuresRef, featuresVisible] = useScrollAnimation<HTMLDivElement>();
+
   return (
-    <section className="relative overflow-hidden bg-slate-900 py-16 sm:py-24">
-      {/* Background decorations */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-      </div>
+    <section className="relative bg-[var(--background-dark)] text-[var(--background)]">
+      {/* Main content */}
+      <div className="section-viewport flex flex-col justify-center px-6 py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-start gap-16 lg:grid-cols-2">
+            {/* Left content */}
+            <div
+              ref={headerRef}
+              className={`scroll-animate ${headerVisible ? "scroll-animate-visible" : ""}`}
+            >
+              <p className="overline mb-6 text-[var(--accent-teal)]">
+                Cumplimiento
+              </p>
+              <h2 className="display-md text-[var(--background)]">
+                Trazabilidad para auditorías
+                <br />
+                <span className="text-[var(--muted-foreground)]">y estándares de calidad</span>
+              </h2>
+              <p className="body-lg mt-8 max-w-lg text-[var(--muted-foreground)]">
+                Diseñamos operaciones documentadas y evidenciables. Alineables a 
+                estándares utilizados en instituciones acreditadas.
+              </p>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Left content */}
-          <div className="text-center lg:text-left">
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-400 sm:text-sm">
-              Cumplimiento
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
-              Trazabilidad para auditorías y estándares de calidad
-            </h2>
-            <p className="mt-3 text-base text-slate-300 sm:mt-4 sm:text-lg">
-              Diseñamos operaciones documentadas y evidenciables. Alineables a
-              estándares utilizados en instituciones acreditadas.
-            </p>
+              {/* Compliance badge */}
+              <div className="mt-10 inline-flex items-center gap-3 border border-[var(--background)]/20 px-5 py-3">
+                <div className="h-2 w-2 rounded-full bg-[var(--accent-teal)]" />
+                <span className="text-sm text-[var(--background)]">
+                  Compatible con estándares tipo Joint Commission
+                </span>
+              </div>
 
-            {/* Reference badge */}
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 backdrop-blur-sm sm:mt-6 sm:px-4 sm:py-2">
-              <CheckCircle2 className="h-4 w-4 text-green-400 sm:h-5 sm:w-5" />
-              <span className="text-xs text-slate-200 sm:text-sm">
-                Compatible con estándares tipo Joint Commission
-              </span>
-            </div>
-
-            <div className="mt-6 sm:mt-8">
-              <Button
-                size="lg"
-                className="h-12 bg-white text-sm text-slate-900 hover:bg-slate-100 sm:h-auto sm:text-base"
-                asChild
-              >
-                <Link href="/seguridad-y-cumplimiento">
-                  Ver más sobre cumplimiento
-                  <ArrowRight className="ml-2 h-4 w-4" />
+              <div className="mt-10">
+                <Link
+                  href="/seguridad-y-cumplimiento"
+                  className="inline-flex items-center gap-2 border-b border-[var(--background)] pb-1 text-sm font-medium text-[var(--background)] transition-colors hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)]"
+                >
+                  Ver más sobre cumplimiento →
                 </Link>
-              </Button>
-            </div>
-          </div>
-
-          {/* Right - Features grid */}
-          <div className="relative">
-            {/* Main card */}
-            <div className="relative rounded-2xl bg-white/5 p-4 backdrop-blur-sm ring-1 ring-white/10 sm:rounded-3xl sm:p-6 lg:p-8">
-              {/* Features grid */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                {features.map((feature) => (
-                  <div
-                    key={feature.title}
-                    className="group rounded-xl bg-white/5 p-3 ring-1 ring-white/10 transition-all duration-300 sm:p-4 lg:p-5 lg:hover:bg-white/10 lg:hover:ring-white/20"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500/20 to-cyan-500/20 ring-1 ring-white/10 sm:h-12 sm:w-12 sm:rounded-xl">
-                      <feature.icon className="h-5 w-5 text-blue-400 sm:h-6 sm:w-6" />
-                    </div>
-                    <p className="mt-3 text-sm font-semibold text-white sm:mt-4 sm:text-base">
-                      {feature.title}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400 sm:mt-2 sm:text-sm">
-                      {feature.description}
-                    </p>
-                  </div>
-                ))}
               </div>
             </div>
 
-            {/* Floating badge - positioned inside on mobile, outside on desktop */}
-            <div className="absolute -top-3 right-2 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 px-4 py-2 shadow-xl sm:-right-4 sm:-top-4 sm:rounded-2xl sm:px-6 sm:py-3">
-              <p className="text-xs font-semibold text-white sm:text-sm">
-                Evidencias exportables
-              </p>
-              <p className="text-[10px] text-blue-100 sm:text-xs">PDF, CSV, API</p>
+            {/* Right - Features grid */}
+            <div
+              ref={featuresRef}
+              className={`grid gap-6 sm:grid-cols-2 scroll-animate delay-200 ${
+                featuresVisible ? "scroll-animate-visible" : ""
+              }`}
+            >
+              {features.map((feature) => (
+                <div
+                  key={feature.title}
+                  className="border border-[var(--background)]/10 bg-[var(--background)]/5 p-6"
+                >
+                  <feature.icon className="h-6 w-6 text-[var(--accent-teal)]" />
+                  <h3 className="mt-4 font-semibold text-[var(--background)]">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[var(--muted-foreground)]">
+                    {feature.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Disclaimer */}
-        <p className="mt-8 text-center text-xs text-slate-500 sm:mt-12 sm:text-sm">
-          No brindamos asesoramiento legal. Trabajamos con tu equipo para
+      {/* Disclaimer */}
+      <div className="border-t border-[var(--background)]/10 px-6 py-8">
+        <p className="mx-auto max-w-4xl text-center text-sm text-[var(--muted-foreground)]">
+          No brindamos asesoramiento legal. Trabajamos con tu equipo para 
           adaptar procesos a políticas internas y requisitos aplicables.
         </p>
       </div>

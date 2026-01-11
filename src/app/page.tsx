@@ -2,6 +2,7 @@ import {
   Navbar,
   Footer,
   HeroClinical,
+  StatsSection,
   PrimaryUseCase,
   HowItWorksClinical,
   ComplianceQuality,
@@ -27,6 +28,7 @@ const HomePage = () => {
       <Navbar />
       <main>
         <HeroClinical />
+        <StatsSection />
         <PrimaryUseCase />
         <HowItWorksClinical />
         <ComplianceQuality />
